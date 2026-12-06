@@ -3,26 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>チャットへ移動中…</title>
+<title>チャットを開く</title>
 <style>
   body { font-family: sans-serif; text-align: center; padding: 3em 1em; color: #333; }
-  a { color: #2563eb; }
+  #open { display: inline-block; margin-top: 1em; padding: 1em 2em; font-size: 1.1em;
+          background: #2563eb; color: #fff; border-radius: 8px; text-decoration: none; }
+  #url { word-break: break-all; font-size: 0.85em; color: #666; margin-top: 1.5em; }
 </style>
 </head>
 <body>
-<p>チャットを開いています…</p>
-<p id="fallback" style="display:none">自動で開かない場合は <a id="link" href="#">こちら</a> をタップしてください。</p>
+<p>下のボタンをタップするとチャットが開きます。</p>
+<a id="open" href="#">チャットを開く</a>
+<p id="url"></p>
 <script>
   (function () {
     var t = new URLSearchParams(location.search).get('t') || '';
-    // UUID 形式のときだけ遷移する
     if (/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(t)) {
       var url = 'hatch://thread/' + t;
-      document.getElementById('link').href = url;
-      document.getElementById('fallback').style.display = 'block';
-      location.replace(url);
+      document.getElementById('open').href = url;
+      document.getElementById('url').textContent = url;
     } else {
       document.querySelector('p').textContent = 'リンクが正しくありません。';
+      document.getElementById('open').style.display = 'none';
     }
   })();
 </script>
